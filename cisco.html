@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Почему я люблю Cisco Packet Tracer 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #1a0a2e;
+            --bg2: #2d1b69;
+            --card: rgba(255, 255, 255, 0.06);
+            --border: rgba(180, 130, 255, 0.25);
+            --text: #e0d5f5;
+            --muted: #a89cc8;
+            --purple: #a855f7;
+            --pink: #e879f9;
+            --tag: rgba(168, 85, 247, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.5;
+        }
+
+        .header { text-align: center; padding: 44px 20px 18px; }
+        .header h1 {
+            font-size: 1.9rem; font-weight: 800;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header p { color: var(--muted); margin-top: 6px; font-weight: 600; font-size: 0.95rem; }
+
+        .wrap { max-width: 850px; width: 95%; padding: 0 16px 40px; }
+
+        .stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+        .stat {
+            background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+            padding: 12px 14px; text-align: center; flex: 1; min-width: 130px;
+        }
+        .stat strong { display: block; font-size: 1.5rem; color: var(--pink); }
+        .stat span { font-size: 0.8rem; color: #9a85b5; }
+
+        .divider { width: 40px; height: 3px; background: linear-gradient(90deg, var(--purple), var(--pink)); border-radius: 3px; margin: 8px auto 18px; }
+
+        .progress {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 16px; margin-bottom: 16px;
+        }
+        .progress h2 { font-size: 1.05rem; color: #d8b4fe; margin-bottom: 12px; font-weight: 700; }
+        .p-item { margin-bottom: 9px; }
+        .p-label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: #b8a5d6; margin-bottom: 4px; }
+        .p-bar { width: 100%; height: 9px; background: rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; }
+        .p-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--purple), var(--pink)); animation: load 2s ease-out forwards; }
+        @keyframes load { from { width: 0%; } }
+
+        .row {
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+            margin-bottom: 14px;
+        }
+        
+        .img-box {
+            flex: 0 0 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+        .img-box:hover img { transform: scale(1.05); }
+        
+        .card {
+            flex: 1;
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 18px; transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(140,80,200,0.2); }
+        .card__icon { font-size: 26px; margin-bottom: 6px; display: block; }
+        .card h2 { font-size: 1rem; color: #d8b4fe; margin-bottom: 5px; font-weight: 700; }
+        .card p { font-size: 0.9rem; color: #c4b8d8; font-weight: 600; }
+        .card p em { color: var(--pink); font-style: normal; }
+        .tag {
+            display: inline-block; background: var(--tag); color: #c084fc;
+            padding: 2px 9px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; margin-top: 6px;
+            border: 1px solid rgba(168,85,247,0.2);
+        }
+        .love { text-align: center; border-color: rgba(236,72,153,0.3); background: rgba(236,72,153,0.05); }
+
+        .footer { text-align: center; padding: 22px 20px; color: #6b5a80; font-size: 0.8rem; font-weight: 600; }
+
+        @media (max-width: 700px) {
+            .row { flex-direction: column; }
+            .img-box { flex: none; width: 100%; max-width: 400px; margin: 0 auto; }
+            .wrap { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>💜 Почему я люблю Cisco Packet Tracer</h1>
+        <p>Красная точка на кабеле — это не ошибка. Это Packet Tracer проверяет мою психику на прочность.</p>
+    </header>
+
+    <div class="wrap">
+        <div class="stats">
+            <div class="stat"><strong>∞</strong><span>перезапусков</span></div>
+            <div class="stat"><strong>0</strong><span>живых роутеров</span></div>
+            <div class="stat"><strong>100%</strong><span>забыл «no shut»</span></div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="progress">
+            <h2>📊 Мой прогресс</h2>
+            <div class="p-item">
+                <div class="p-label"><span>Уверенность в себе (я не уверена уже ни в чем)</span><span>85%</span></div>
+                <div class="p-bar"><div class="p-fill" style="width:95%"></div></div>
+            </div>
+            <div class="p-item">
+                <div class="p-label"><span>Реальные навыки (их действительно нет)</span><span>14%</span></div>
+                <div class="p-bar"><div class="p-fill" style="width:14%"></div></div>
+            </div>
+            <div class="p-item">
+                <div class="p-label"><span>Желание всё удалить (побольше будет)</span><span>68%</span></div>
+                <div class="p-bar"><div class="p-fill" style="width:68%"></div></div>
+            </div>
+            <div class="p-item">
+                <div class="p-label"><span>Любовь к Packet Tracer (ладно, правда)</span><span>100%</span></div>
+                <div class="p-bar"><div class="p-fill" style="width:100%"></div></div>
+            </div>
+        </div>
+
+        <!-- Карточка 1 -->
+        <div class="row">
+            <div class="img-box">
+                <img src="image3.jpg" alt="CLI мем">
+            </div>
+            <div class="card">
+                <span class="card__icon">🖥️</span>
+                <h2>CLI — мой язык любви</h2>
+                <p><em>enable → conf t → int fa0/0 → ip add... → no shut</em>. Эти команды я знаю лучше, чем своё имя. Если бы CLI был человеком, мы бы уже были в ЗАГСе.</p>
+                <span class="tag">⌨️ ну, бывает</span>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="row">
+            <div class="img-box">
+                <img src="image2.jpg" alt="Терпение">
+            </div>
+            <div class="card">
+                <span class="card__icon">🧘</span>
+                <h2>Он учит терпению</h2>
+                <p>Настраиваешь OSPF 3 часа. Запускаешь. <em>Request timed out.</em> СПАСИБО.</p>
+                <span class="tag">💡 скоро меня это ждет</span>
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="row">
+            <div class="img-box">
+                <img src="image1.jpg" alt="Симуляция">
+            </div>
+            <div class="card">
+                <span class="card__icon">🎬</span>
+                <h2>Целый сериал</h2>
+                <p>Нажать <em>DHCP</em> на ПК и смотреть,когда же появиться Succsessful, но АПИПА меня преследует...<em>Слёзы на глазах.</em></p>
+                <span class="tag">📡 господи, помоги</span>
+            </div>
+        </div>
+
+        <div class="card love" style="max-width: 600px; margin: 14px auto;">
+            <span class="card__icon">💜</span>
+            <h2>И всё-таки я его люблю</h2>
+            <p>Потому что без него я бы не научилась гуглить ошибки по 5 часов и не поняла главное: <em>сети — это сложно, но я справлюсь. Как только компики научаться между собой общаться.</em></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Сделано с 💜 и терпением</p>
+        <p style="margin-top:4px; opacity:0.5;">Ни один .pkt файл не пострадал</p>
+    </footer>
+</body>
+</html>
